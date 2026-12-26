@@ -2,7 +2,8 @@
 
 Fast, clean dark-mode portfolio built with React 19, TypeScript, Vite 7, Tailwind CSS v4, and Framer Motion.
 
-**Planned live URL:** `https://subish345.github.io/subish-portfolio/`
+**Live Portfolio:** [https://subish345.github.io/subish-portfolio/](https://subish345.github.io/subish-portfolio/)  
+**Direct Resume View:** [https://subish345.github.io/subish-portfolio/?resume=1](https://subish345.github.io/subish-portfolio/?resume=1)
 
 ## Features
 
@@ -34,11 +35,18 @@ npm run lint
 npm run build
 ```
 
-## One-Time Setup for GitHub Pages
+## Deployment (GitHub Pages)
+
+GitHub Pages is active and automatically builds and deploys on every push to `main` via `.github/workflows/deploy.yml`:
+
+- **Site:** [https://subish345.github.io/subish-portfolio/](https://subish345.github.io/subish-portfolio/)
+- **Workflow:** `Deploy to GitHub Pages` (under the **Actions** tab)
+
+If you ever need to reconfigure it:
 
 1. Go to **Settings → Pages** in `subish345/subish-portfolio`.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Push to `main` (or trigger the **Deploy to GitHub Pages** workflow under **Actions**). Your site deploys automatically to `https://subish345.github.io/subish-portfolio/`.
+3. Push to `main` (or trigger **Deploy to GitHub Pages** manually under **Actions**).
 
 ## Optional: Enable Direct Contact Form (Web3Forms)
 
