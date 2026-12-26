@@ -1,73 +1,56 @@
-# React + TypeScript + Vite
+# S.P. Subish — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Fast, clean dark-mode portfolio built with React 19, TypeScript, Vite 7, Tailwind CSS v4, and Framer Motion.
 
-Currently, two official plugins are available:
+**Planned live URL:** `https://subish345.github.io/subish-portfolio/`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Obsidian Dark Theme (No Dots):** Clean graphite/obsidian palette with crisp white actions, restrained amber accents, and zero dot-matrix patterns.
+- **Focused Project Cards ("What I Built"):** Shows your exact contribution concisely on the main page without dumping everything up front. Click any card for the full breakdown, pipeline diagram, notes, and full stack. Includes category filters (`All`, `Flagship`, `AI & Vision`, `Web & SaaS`, `Systems`).
+- **Complete 1-Page ATS Resume (`?resume=1`):** Includes all 7 selected projects clearly and concisely on a single printable A4 page, plus plain-text copy and an optional Customize bar (phone, year, CGPA stored only in browser `localStorage`; project selection defaults to all 7).
+- **Quick Search (`Ctrl+K` / `Cmd+K`)** & **Optional Terminal (`Ctrl+\``):** Fast keyboard navigation with zero focus or scroll hijacking on page load.
+- **Honest Skill Levels:** Grouped into *Core*, *Proficient*, and *Exploring* with no inflated star ratings or percentage bars.
+- **Hybrid Contact Section:** Web3Forms delivery (`VITE_WEB3FORMS_ACCESS_KEY`) with a pre-filled `mailto:` fallback and one-click email copy.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local Development
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Vite serves the app at `http://localhost:5173/subish-portfolio/` by default (matching GitHub Pages). To test at `/`, override `VITE_BASE_PATH`:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+VITE_BASE_PATH=/ npm run dev
 ```
+
+## Verification & Production Build
+
+```bash
+npx tsc -b --noEmit
+npm run lint
+npm run build
+```
+
+## One-Time Setup for GitHub Pages
+
+1. Go to **Settings → Pages** in `subish345/subish-portfolio`.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Push to `main` (or trigger the **Deploy to GitHub Pages** workflow under **Actions**). Your site deploys automatically to `https://subish345.github.io/subish-portfolio/`.
+
+## Optional: Enable Direct Contact Form (Web3Forms)
+
+1. Create a free access key at [https://web3forms.com](https://web3forms.com) linked to `spsubish27@gmail.com`.
+2. Add it as a GitHub Actions repository secret named **`VITE_WEB3FORMS_ACCESS_KEY`** under **Settings → Secrets and variables → Actions**.
+3. Re-run the deployment workflow. (For local testing, copy `.env.example` to `.env.local`.)
+
+## Optional: Drop In Your Own Pre-Made PDF Resume
+
+1. Place your PDF in `public/S_P_Subish_Resume.pdf`.
+2. In `src/data/profile.ts`, set:
+   ```ts
+   customResumePdfPath: './S_P_Subish_Resume.pdf',
+   ```
+3. Commit and push to `main`.
